@@ -1,4 +1,6 @@
-FROM python:3.11-slim
+# Python 3.10: ai4bharat-transliteration pulls fairseq, which lacks 3.11 wheels and
+# frequently fails to build on 3.11. 3.10 is the well-trodden path for this stack.
+FROM python:3.10-slim
 
 # Build deps: ai4bharat-transliteration pulls fairseq/sacremoses etc., some of which
 # build small native bits. git is sometimes needed by transitive pip installs.
