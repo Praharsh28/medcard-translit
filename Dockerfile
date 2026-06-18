@@ -25,10 +25,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 #    few hundred MB (gu+hi). XLIT_HOME tells ai4bharat where to cache them; we set
 #    it explicitly so the cache lands in a known, baked-in path.
 ENV XLIT_HOME=/app/.xlit_models
-RUN python -c "import os; os.makedirs(os.environ['XLIT_HOME'], exist_ok=True); \
-from ai4bharat.transliteration import XlitEngine; \
-XlitEngine(['gu','hi'], beam_width=10, src_script_type='en'); \
-print('IndicXlit gu+hi model cached at', os.environ['XLIT_HOME'])"
+COPY bake_model.py ./
+RUN python bake_model.py
 
 # App code last so code changes don't bust the heavy layers above.
 COPY app/ ./app/
