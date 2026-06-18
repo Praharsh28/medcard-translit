@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual envs
+venv/
+.venv/
+env/
+
+# Env files (secrets live only in Coolify)
+.env
+.env.*
+!.env.example
+
+# Locally-downloaded IndicXlit model weights (baked into the image in Docker)
+.xlit_models/
+*.zip
+
+.claude/
+*.log
+.DS_Store

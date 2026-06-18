@@ -1,0 +1,16 @@
+__pycache__
+*.py[cod]
+.pytest_cache
+venv
+.venv
+env
+.xlit_models
+.env
+.env.*
+!.env.example
+.git
+.github
+.claude
+*.log
+.DS_Store
+README.md

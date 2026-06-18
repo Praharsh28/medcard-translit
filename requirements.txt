@@ -1,0 +1,14 @@
+# medcard-translit dependencies.
+#
+# torch is intentionally NOT pinned to a CUDA build here — the Dockerfile installs
+# the CPU-only wheel first (via --index-url https://download.pytorch.org/whl/cpu)
+# so this file does not drag in multi-GB GPU wheels. For a local CPU dev env, do
+# the same: `pip install torch --index-url https://download.pytorch.org/whl/cpu`
+# BEFORE `pip install -r requirements.txt` (see README).
+
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# AI4Bharat IndicXlit (Apache-2.0). Provides `from ai4bharat.transliteration import XlitEngine`.
+# Pulls torch + fairseq-style deps transitively; runs offline on CPU for word-level inference.
+ai4bharat-transliteration==1.1.3
